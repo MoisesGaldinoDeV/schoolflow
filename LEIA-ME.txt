@@ -1,0 +1,22 @@
+EDUGESTÃO — versão inicial
+1. Instale XAMPP com PHP 8.2+ e MySQL/MariaDB.
+2. Extraia a pasta EduGestao em C:\xampp\htdocs\.
+3. Inicie Apache e MySQL no painel XAMPP.
+4. Abra http://localhost/EduGestao/ e crie o administrador. O banco e tabelas são criados automaticamente.
+5. Cadastre contas pela tela de login, aprove-as em Usuários e permissões. Crie turmas, matrículas (vincule a conta do aluno), disciplinas e professores. Entre como professor para lançar notas e frequência por bimestre.
+6. Para imprimir boletins e solicitações, use Imprimir / salvar PDF e selecione Salvar como PDF no navegador.
+Se MySQL exigir senha, altere config.php. Verifique extension=pdo_mysql no php.ini e reinicie Apache.
+Faça backup do banco edugestao pelo phpMyAdmin. Não exponha esta versão inicial à internet: requer revisão de segurança, HTTPS, controle de tentativas de login e configuração de produção. Não use dados reais antes de homologação.
+Limitações: não há assinatura digital, anexos, edição de matrículas, modelos automáticos de documentos, recuperação de senha ou gestão completa de calendário. Solicitações são respondidas em texto. Notas são bimestrais. Coordenação e direção têm visão geral; não há segmentação por equipe. O PDF é gerado pelo navegador.
+
+VERSÃO 2.0 — Antes de atualizar, exporte o banco inteiro pelo phpMyAdmin e guarde a pasta anterior. Preserve as credenciais de config.php. Substitua os arquivos; as novas tabelas são criadas automaticamente. Em hospedagem, informe o nome do banco previamente criado em config.php. Para instituições separadas, instale uma cópia em cada pasta com um banco distinto; não há painel central multi-escolas. Backup JSON é apenas exportação; restauração integral via backup SQL do phpMyAdmin. Google OAuth, QR Code e personalização institucional ainda não implementados. Não use dados reais antes de homologar. Testes realizados: sintaxe PHP; ambiente sem PDO MySQL, integração não testada.
+
+Versão 2.1: sessão expira após 600 segundos sem atividade. A atualização não altera o banco. Preserve config.php. Entre novamente após atualizar.
+
+Versão 2.3: favicon e controle de acesso a documentos. Preserve config.php e banco. A troca do nome do cookie exige novo login. Em um mesmo navegador, abas da mesma instalação compartilham a conta; use perfis de navegador distintos para testar aluno e administrador simultaneamente. Teste aluno com matrícula vinculada, documento próprio e documento de outro aluno por URL direta. A edição deve ser recusada para aluno. Não há alteração SQL.
+
+Versão 2.4: quatro situações de solicitações, resposta editável e telefone no rodapé. Registros antigos Pendente aparecem como Em análise. Não requer migração do banco. Preserve config.php.
+
+Versão 2.5: histórico de solicitações, respostas coloridas e horários de Brasília. A tabela request_history é criada automaticamente. Preserve config.php e faça backup SQL antes de atualizar. Registros anteriores não possuem data de abertura ou resposta confiável; são identificados como antigos. O backup JSON inclui o histórico.
+
+VERSÃO 2.6: Central de avisos. Preserve config.php e faça backup SQL antes de atualizar. As tabelas notice_meta e notice_reads são criadas automaticamente. Avisos antigos permanecem públicos e sem autor registrado. Notificações são internas no painel, sem envio externo. A impressão usa A4 e margens inspiradas na ABNT. Teste com perfis distintos antes de publicar dados reais.

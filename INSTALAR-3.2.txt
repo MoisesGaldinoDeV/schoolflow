@@ -1,0 +1,3 @@
+EduGestão Pro 3.2 — Refinamento visual
+Faça backup da pasta e do banco. Para atualizar a versão 3.1, substitua apenas style.css e index.php. Preserve config.php e o banco. Pressione Ctrl+F5.
+A revisão altera CSS e a apresentação da lista de usuários, sem migração SQL. Testes: sintaxe PHP/JS e layout em Chromium com HTML representativo, 320, 375, 768, 1024 e 1440 px, temas claro e escuro. Não substitui homologação integrada com MySQL e dispositivos reais.

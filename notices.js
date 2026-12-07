@@ -1,0 +1,1 @@
+(()=>{const s=document.getElementById('notice-template');if(!s)return;const m=JSON.parse(document.getElementById('notice-models').textContent);s.addEventListener('change',()=>{if(!s.value)return;document.getElementById('notice-title').value=s.value==='Personalizado'?'':s.value;document.getElementById('notice-body').value=m[s.value]||'';});})();

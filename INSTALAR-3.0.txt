@@ -1,0 +1,12 @@
+EduGestão Pro 3.0 — atualização experimental
+1. Faça backup da pasta e exporte o banco SQL pelo phpMyAdmin.
+2. Instale XAMPP com PHP 8.1+ e MySQL/MariaDB; habilite pdo_mysql e, para IA, curl.
+3. Copie a pasta EduGestao para htdocs. Em atualização, preserve config.php.
+4. Abra http://localhost/EduGestao/ . O instalador existente cria as tabelas e, em instalação limpa, solicita o primeiro administrador. O usuário SQL precisa de permissões CREATE e CRUD.
+5. PWA: use localhost ou HTTPS; instalação depende do navegador. Não funciona offline com dados escolares.
+6. IA: configure OPENAI_API_KEY no ambiente do Apache ou acrescente openai_api_key e opcionalmente openai_model ao array config.php. Não exponha a chave. API tem cobrança separada.
+7. Chamada: professor abre uma sessão de 5 minutos; aluno da turma confirma código por câmera compatível ou digitação. Presenças digitais ficam em relatório separado, não alteram automaticamente o boletim. QR pode ser compartilhado, não comprova presença física.
+8. Carteirinha: secretaria emite e valida o código na própria tela. Renovar invalida o código anterior. Não é documento oficial de meia-entrada.
+9. Comunicação: links para envio manual; sem API oficial automatizada ou SMTP nesta versão.
+10. Licença: registro local de instituição e validade, sem assinatura, bloqueio ou servidor de licenças. Não implementa isolamento multi-escola.
+11. Teste em cópia do banco antes de produção. Testes integrados MySQL e navegador não realizados neste ambiente.
